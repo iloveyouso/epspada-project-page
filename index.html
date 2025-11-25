@@ -2,291 +2,139 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-        content="A short starter to build website for your paper.">
-  <meta name="keywords" content="Paper, website">
+  <meta name="description" content="ESPADA: Execution Speedup via Spatially Aware Demonstration Downsampling for Imitation Learning">
+  <meta name="keywords" content="ESPADA, Imitation Learning, Acceleration, Robotics">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paper-oriented Website Building</title>
+  <title>ESPADA: Execution Speedup for Imitation Learning</title>
 
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/favicon.svg">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
 </head>
+
 <body>
 
-
-
-
+<!-- Header -->
 <section class="hero">
   <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">Paper-oriented Website Building</h1>
-          <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://keunhong.com">Dingrui</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="https://utkarshsinha.com">Arthor 2</a><sup>2</sup>,</span>
-            <span class="author-block">
-              <a href="https://jonbarron.info">Arthor 3</a><sup>2</sup>,
-          </div>
+    <div class="container is-max-desktop has-text-centered">
 
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>Technical University of Munich,</span>
-            <span class="author-block"><sup>2</sup>MIRMI</span>
-          </div>
+      <h1 class="title is-1">ESPADA</h1>
+      <h2 class="subtitle is-4">Execution Speedup via Spatially Aware Demonstration Downsampling</h2>
+      <p>(Double-blind version — author info hidden)</p>
 
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <!-- PDF Link. -->
-              <span class="link-block">
-                <a href="https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a href="https://arxiv.org/pdf/1706.03762"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span>
-              <!-- Video Link. -->
-              <span class="link-block">
-                <a href="https://youtu.be/xvFZjo5PgG0?si=GFreULeA1uF8r6fk"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-youtube"></i>
-                  </span>
-                  <span>Video</span>
-                </a>
-              </span>
-              <!-- Code Link. -->
-              <span class="link-block">
-                <a href="https://github.com/TUM-AVS/paper-website-project"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span>
-              <!-- Dataset Link. -->
-              <span class="link-block">
-                <a href="https://github.com/TUM-AVS/paper-website-project"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="far fa-images"></i>
-                  </span>
-                  <span>Data</span>
-                  </a>
-            </div>
+      <!-- Buttons (No author links for double-blind) -->
+      <div class="publication-links" style="margin-top: 1rem;">
+        <span class="link-block">
+          <a class="external-link button is-normal is-rounded is-dark" disabled>
+            <span class="icon"><i class="fas fa-file-pdf"></i></span>
+            <span>Paper (Hidden)</span>
+          </a>
+        </span>
 
-          </div>
-        </div>
+        <span class="link-block">
+          <a class="external-link button is-normal is-rounded is-dark" disabled>
+            <span class="icon"><i class="fab fa-youtube"></i></span>
+            <span>Video (Hidden)</span>
+          </a>
+        </span>
       </div>
+
     </div>
   </div>
 </section>
 
+<!-- Teaser -->
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-        <img src="./static/images/teaser.jpg"
-                 class="teaser-image"
-                />
-        <!-- You can also add a video as a teaser -->
-        <!--
-        <video id="teaser" autoplay muted loop playsinline height="100%">
-            <source src="./static/images/teaser.jpg"
-                    type="video/mp4">
-        </video> 
-        -->
+      <img src="./static/images/teaser.png" class="teaser-image"/>
       <h2 class="subtitle has-text-centered">
-        An example teaser image with its description.
+        ESPADA accelerates imitation learning demonstrations while preserving precision-critical behavior.
       </h2>
     </div>
   </div>
 </section>
 
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline height="100%">
-        <source src="./static/videos/cat.mp4"
-                type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        An example video to attract people.
-      </h2>
-    </div>
-    <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline height="100%">
-        <source src="./static/videos/video_B.mp4"
-                type="video/mp4">
-      </video>
-        <!-- Video task
-        Check folder ./static/videos, change video_B to something meaningful there.
-        -->
-      <h2 class="subtitle has-text-centered">
-        A task for you: make this video slot show a dog.
-      </h2>
+<!-- Abstract -->
+<section class="section">
+  <div class="container is-max-desktop has-text-centered">
+    <h2 class="title is-3">Abstract</h2>
+    <div class="content has-text-justified">
+      <p>
+      ESPADA is a semantic- and spatial-aware acceleration framework for imitation learning.
+      It identifies precision-critical versus casual segments using a VLM→LLM pipeline with 3D gripper–object relations,
+      enabling aggressive downsampling only where safe.
+      ESPADA accelerates demonstrations up to ~2× while maintaining task success, and transfers labels to full datasets using Dynamic Time Warping.
+      It works plug-and-play with ACT and Diffusion Policy, requiring no architecture changes or retraining.
+      </p>
     </div>
   </div>
 </section>
 
+<!-- Method -->
+<section class="section">
+  <div class="container is-max-desktop has-text-centered">
+    <h2 class="title is-3">Method Overview</h2>
+    <img src="./static/images/method.png" style="width:100%; border-radius: 10px;"/>
+    <div class="content has-text-justified">
+      <p>
+        ESPADA extracts grounded object tracks using Grounded-SAM2 and Video Depth Anything,
+        computes 3D gripper–object distances, and feeds structured cues into a VLM for scene summaries.
+        An LLM uses these cues to segment each trajectory into precision or casual spans.
+        Only casual spans are aggressively downsampled using replicate-before-downsample with geometric consistency.
+        Dataset-wide labels are propagated using banded Dynamic Time Warping on proprioception–action features.
+      </p>
+    </div>
+  </div>
+</section>
 
-
-
+<!-- Simulation & Real-world Results -->
 <section class="section">
   <div class="container is-max-desktop">
-    <!-- Abstract. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            You can add the abstract of your paper here!
-          </p>
-        </div>
-      </div>
-    </div>
-    <!--/ Abstract. -->
 
-    <!-- Paper video. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        
-        <h2 class="title is-3">Video</h2>
-        <div class="content has-text-justified">
-          <p>
-            You can add an explanation Youtube video of your paper here!
-          </p>
-        </div>
-        <div class="publication-video">
-          <iframe src="https://www.youtube.com/embed/r7jcbH5vq-g?rel=0&amp;showinfo=0"
-                  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-        </div>
-      </div>
-    </div>
-    <!--/ Paper video. -->
+    <h2 class="title is-3 has-text-centered">Results</h2>
+
+    <h3 class="title is-4">Real-world Experiments</h3>
+    <img src="./static/images/realworld.jpg" style="width:100%; border-radius: 10px;"/>
+    <p class="content">
+      ESPADA achieves up to <b>2.4× speedup</b> while maintaining or improving success rates across 4 tasks:
+      <i>Sort, Pen-in-Cup, Kitchenware handling, Conveyor transfer</i>.
+      It preserves precision phases, avoids over-acceleration failures, and consistently outperforms entropy-based methods.
+    </p>
+
+    <h3 class="title is-4">Simulation (ALOHA + Bigym)</h3>
+    <p class="content">
+      In ALOHA-sim tasks (Insertion, Transfer Cube), ESPADA outperforms DemoSpeedup with higher IoU vs. ground-truth boundaries
+      (e.g., <b>0.5166 vs 0.0224</b> in Insertion ablation).
+      In Bigym, ESPADA achieves comparable performance while providing stable acceleration even with noisy observations.
+    </p>
+
   </div>
 </section>
 
-<section class="hero is-light">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-          <div class="item item-video0 has-text-centered">
-            <h3 class="title is-3">Try it for yourself</h3>
-            <video poster="" id="video0" autoplay controls muted loop playsinline center width="70%">
-              <!-- Your video file here -->
-              <source src="static/videos/tryout.mp4"
-              type="video/mp4">
-            </video>
-          </div>
-            <p style="text-align: center;">
-              Check the tutorial about how to start to build paper website for yourself:
-              <i class="fab fa-github"><a class="icon-link" href="https://github.com/TUM-AVS/paper-website-project" class="external-link"></a></i>
-              <a href="https://github.com/TUM-AVS/paper-website-project">Tutorial </a>
-            </p>
-            <br>
-              <center>
-                <code class="column is-three-fifths hero is-dark" style="text-align: left;">
-                  git clone https://github.com/TUM-AVS/paper-website-project.git<br>
-                  cd paper-website-project<br>
-                  etc.<br>
-                  <br>
-                  <br>
-                </code>
-                <br>
-                Other <a href="https://github.com/TUM-AVS/paper-website-project">code</a> instructions:
-                <code class="column is-three-fifths hero is-dark" style="text-align: left;">
-                  etc.<br>
-                </code>
-                <br>
-              </center>
-      </div>
-    </div>
-  </section>
-
-
-
-
-
+<!-- Bibtex -->
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>@article{your2024paper,
-  author    = {A, B and C, D and E, F},
-  title     = {Create websites for academic papers},
-  journal   = {A Website Conference},
-  year      = {2024},
-}</code></pre>
+    <h2 class="title is-3">BibTeX</h2>
+    <pre>
+@article{espada2025,
+  title={ESPADA: Execution Speedup via Spatially Aware Demonstration Downsampling},
+  author={Anonymous},
+  journal={RA-L under review},
+  year={2025}
+}
+    </pre>
   </div>
 </section>
 
-
+<!-- Footer -->
 <footer class="footer">
-  <div class="container">
-    <div class="content has-text-centered">
-      <a class="icon-link" href="https://diamond-wm.github.io">
-          <i class="fas fa-home"></i>
-      </a>
-      <a class="icon-link"
-         href="https://arxiv.org/pdf/2405.12399">
-        <i class="fas fa-file-pdf"></i>
-      </a>
-      <a class="icon-link" href="https://github.com/eloialonso/diamond" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-    </div>
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-          <center><p>
-            This website (<a href="https://github.com/paper-website/paper-website.github.io">source code</a>) was adapted from the popular <a
-            href="https://nerfies.github.io">Nerfies</a> project page and is licensed under a <br><a rel="license"
-            href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p></center>
-        </div>
-      </div>
-    </div>
+  <div class="container has-text-centered">
+    <p>Double-blind version — all identifying information removed.</p>
   </div>
 </footer>
 
