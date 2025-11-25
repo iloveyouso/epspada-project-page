@@ -65,11 +65,11 @@
     <h2 class="title is-3">Abstract</h2>
     <div class="content has-text-justified">
       <p>
-      ESPADA is a semantic- and spatial-aware acceleration framework for imitation learning.
-      It identifies precision-critical versus casual segments using a VLM→LLM pipeline with 3D gripper–object relations,
-      enabling aggressive downsampling only where safe.
-      ESPADA accelerates demonstrations up to ~2× while maintaining task success, and transfers labels to full datasets using Dynamic Time Warping.
-      It works plug-and-play with ACT and Diffusion Policy, requiring no architecture changes or retraining.
+      Behavior cloning-based visuomotor policies enable precise manipulation but often inherit the slow execution tempo of human demonstrations.
+      However, existing acceleration methods rely on statistical or heuristic assumptions that overlook task semantics, leading to failures in diverse manipulation settings.
+      We present <strong>ESPADA (Execution Speedup via Spatially Aware Demonstration Data Downsampling for Imitation Learning)</strong>, a semantic-based framework that accelerates imitation learning without requiring additional data, hardware upgrades, or architectural changes.
+      ESPADA leverages a VLM–LLM pipeline that incorporates both semantic cues and explicit 3D spatial relations to segment demonstrations, allowing aggressive downsampling only in non-critical segments where acceleration is safely achievable.
+      To propagate labels across episodes, we apply Dynamic Time Warping (DTW) using dynamics-only features, enabling robust and efficient transfer from a single annotated seed episode to the full dataset.
       </p>
     </div>
   </div>
