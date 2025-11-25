@@ -22,8 +22,8 @@
   <div class="hero-body">
     <div class="container is-max-desktop has-text-centered">
 
-      <h1 class="title is-1">ESPADA</h1>
-      <h2 class="subtitle is-4">Execution Speedup via Spatially Aware Demonstration Downsampling</h2>
+      <h1 class="title is-1">ESPADA: Execution Speedup via Spatially Aware Demonstration Downsampling</h1>
+      <h2 class="subtitle is-4"></h2>
       <p>(Double-blind version — author info hidden)</p>
 
       <!-- Buttons (No author links for double-blind) -->
@@ -106,7 +106,37 @@
       It preserves precision phases, avoids over-acceleration failures, and consistently outperforms entropy-based methods.
     </p>
 
-    <h3 class="title is-4">Simulation (ALOHA + Bigym)</h3>
+    <!-- Conveyor video -->
+    <div class="columns is-centered" style="margin-top: 1.5rem;">
+      <div class="column is-10 has-text-centered">
+        <h4 class="title is-5">Conveyor &mdash; ACT Original vs ESPADA (2× / 4×)</h4>
+        <video
+          class="espada-video-wide"
+          controls
+          playsinline
+          muted>
+          <source src="static/videos/comparison-act_convey_original_vs_ours(2_4).mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <!-- Kitchenware video -->
+    <div class="columns is-centered" style="margin-top: 1.5rem;">
+      <div class="column is-10 has-text-centered">
+        <h4 class="title is-5">Kitchenware &mdash; ACT Original vs ESPADA (2× / 4×)</h4>
+        <video
+          class="espada-video-wide"
+          controls
+          playsinline
+          muted>
+          <source src="static/videos/kitchenware_act_comparison.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <h3 class="title is-4" style="margin-top: 2.5rem;">Simulation (ALOHA + Bigym)</h3>
     <p class="content">
       In ALOHA-sim tasks (Insertion, Transfer Cube), ESPADA outperforms DemoSpeedup with higher IoU vs. ground-truth boundaries
       (e.g., <b>0.5166 vs 0.0224</b> in Insertion ablation).
@@ -115,7 +145,6 @@
 
   </div>
 </section>
-
 <!-- Bibtex -->
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
