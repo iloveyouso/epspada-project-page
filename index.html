@@ -57,27 +57,6 @@
           </a>
         </span>
 
-        <!-- Video Link. -->
-        <span class="link-block">
-          <a href="https://youtu.be/xvFZjo5PgG0?si=GFreULeA1uF8r6fk"
-              class="external-link button is-normal is-rounded is-dark">
-            <span class="icon">
-                <i class="fab fa-youtube"></i>
-            </span>
-            <span>Video</span>
-          </a>
-        </span>
-        <!-- Code Link. -->
-        <span class="link-block">
-          <a href="https://github.com/TUM-AVS/paper-website-project"
-              class="external-link button is-normal is-rounded is-dark">
-            <span class="icon">
-                <i class="fab fa-github"></i>
-            </span>
-            <span>Code</span>
-            </a>
-        </span>
-
         <!-- Video -->
         <span class="link-block">
           <a class="external-link button is-normal is-rounded is-dark"
@@ -90,7 +69,6 @@
             <span>Video</span>
           </a>
         </span>
-
 
         <!-- Code -->
         <span class="link-block">
@@ -106,6 +84,7 @@
         </span>
 
       </div>
+
 <!-- Teaser -->
 <section class="hero teaser">
   <div class="container is-max-desktop">
@@ -123,43 +102,14 @@
   <div class="container is-max-desktop has-text-centered">
     <h2 class="title is-3">Abstract</h2>
     <div class="content has-text-justified">
-      <!-- <p> -->
-      <!-- Behavior cloning-based visuomotor policies enable precise manipulation but often inherit the slow execution tempo of human demonstrations.
+      <p>
+      Behavior cloning-based visuomotor policies enable precise manipulation but often inherit the slow execution tempo of human demonstrations.
       However, existing acceleration methods rely on statistical or heuristic assumptions that overlook task semantics, leading to failures in diverse manipulation settings.
       We present <strong>ESPADA (Execution Speedup via Spatially Aware Demonstration Data Downsampling for Imitation Learning)</strong>, a semantic-based framework that accelerates imitation learning without requiring additional data, hardware upgrades, or architectural changes.
       ESPADA leverages a VLM–LLM pipeline that incorporates both semantic cues and explicit 3D spatial relations to segment demonstrations, allowing aggressive downsampling only in non-critical segments where acceleration is safely achievable.
-      To propagate labels across episodes, we apply Dynamic Time Warping (DTW) using dynamics-only features, enabling robust and efficient transfer from a single annotated seed episode to the full dataset. -->
-      <p style="font-size: 1.05rem; line-height: 1.6;">
-  <span class="has-text-weight-semibold">Behavior cloning-based visuomotor policies</span> 
-  enable precise manipulation but often inherit the 
-  <span class="has-text-danger has-text-weight-semibold">slow execution tempo</span> of human demonstrations.
-  <br><br>
-  However, existing acceleration methods rely on 
-  <span class="has-text-weight-semibold has-text-info">statistical or heuristic assumptions</span>
-  that overlook <span class="has-text-primary">task semantics</span>, leading to failures in diverse manipulation settings.
-  <br><br>
-  We present 
-  <strong class="has-text-weight-bold has-text-link">
-    ESPADA (Execution Speedup via Spatially Aware Demonstration Data Downsampling for Imitation Learning)
-  </strong>, 
-  a semantic-based framework that accelerates imitation learning 
-  <span class="has-text-weight-semibold">without requiring additional data, hardware upgrades, or architectural changes</span>.
-  <br><br>
-  ESPADA leverages a 
-  <span class="has-text-weight-semibold has-text-info">VLM–LLM pipeline</span> 
-  that incorporates both 
-  <span class="has-text-primary has-text-weight-semibold">semantic cues</span> 
-  and 
-  <span class="has-text-primary has-text-weight-semibold">explicit 3D spatial relations</span> 
-  to segment demonstrations, enabling 
-  <span class="has-text-weight-semibold has-text-success">aggressive yet safe downsampling</span> 
-  in non-critical segments.
-  <br><br>
-  To propagate labels across episodes, we apply 
-  <span class="has-text-weight-semibold has-text-link">Dynamic Time Warping (DTW)</span> 
-  using <span class="has-text-weight-semibold">dynamics-only features</span>, 
-  enabling robust and efficient transfer from a single annotated seed episode to the full dataset.
-      </p>
+      To propagate labels across episodes, we apply Dynamic Time Warping (DTW) using dynamics-only features, enabling robust and efficient transfer from a single annotated seed episode to the full dataset.
+      Experiments in both real-world and simulated environments demonstrate that ESPADA achieves up to <b>2.4× speedup</b> in real-world tasks while maintaining or improving success rates compared to unmodified policies and outperforms state-of-the-art acceleration methods in simulation.
+      </p> -->
     </p>
     </div>
   </div>
