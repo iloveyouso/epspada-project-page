@@ -1,196 +1,489 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="ESPADA: Execution Speedup via Spatially Aware Demonstration Downsampling for Imitation Learning">
+  <meta name="description"
+    content="ESPADA: Execution Speedup via Spatially Aware Demonstration Downsampling for Imitation Learning">
   <meta name="keywords" content="ESPADA, Imitation Learning, Acceleration, Robotics">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ESPADA: Execution Speedup for Imitation Learning</title>
 
+  <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/static/woff2/SUIT.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
   <!-- <link rel="stylesheet" href="./static/css/fontawesome.all.min.css"> -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 
 <body>
 
-<!-- Header -->
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop has-text-centered">
-
-      <h1 class="title is-1">ESPADA: Execution Speedup via Spatially Aware Demonstration Downsampling</h1>
-      <h2 class="subtitle is-4">Anonymous authors</h2>
-      <p>Under review</p>
-
-      <!-- Buttons (links visually enabled, URLs disabled for double-blind) -->
-      <div class="publication-links" style="margin-top: 1rem;">
-
-        <!-- Paper -->
-        <span class="link-block">
-          <a class="external-link button is-normal is-rounded is-dark"
-            href="#"
-            aria-disabled="true"
-            style="pointer-events: none; opacity: 0.7;">
-            <span class="icon">
-              <i class="fas fa-file-pdf"></i>
-            </span>
-            <span>Paper</span>
-          </a>
-        </span>
-
-        <!-- arXiv -->
-        <span class="link-block">
-          <a class="external-link button is-normal is-rounded is-dark"
-            href="#"
-            aria-disabled="true"
-            style="pointer-events: none; opacity: 0.7;">
-            <span class="icon">
-              <i class="ai ai-arxiv"></i>
-            </span>
-            <span>arXiv</span>
-          </a>
-        </span>
-
-        <!-- Video -->
-        <span class="link-block">
-          <a class="external-link button is-normal is-rounded is-dark"
-            href="#"
-            aria-disabled="true"
-            style="pointer-events: none; opacity: 0.7;">
-            <span class="icon">
-              <i class="fab fa-youtube"></i>
-            </span>
-            <span>Video</span>
-          </a>
-        </span>
-
-        <!-- Code -->
-        <span class="link-block">
-          <a class="external-link button is-normal is-rounded is-dark"
-            href="#"
-            aria-disabled="true"
-            style="pointer-events: none; opacity: 0.7;">
-            <span class="icon">
-              <i class="fab fa-github"></i>
-            </span>
-            <span>Code</span>
-          </a>
-        </span>
-
-      </div>
-
-<!-- Teaser -->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
+  <!-- Header -->
+  <section class="hero">
     <div class="hero-body">
-      <img src="./static/images/teaser.png" class="teaser-image"/>
-      <h2 class="subtitle has-text-centered">
+      <div class="container is-max-desktop has-text-centered">
 
-      </h2>
-    </div>
-  </div>
-</section>
+        <h1 class="title is-1">ESPADA: Execution Speedup via Spatially Aware Demonstration Downsampling</h1>
+        <h2 class="subtitle is-4">Anonymous authors</h2>
+        <p>Under review</p>
 
-<!-- Abstract -->
-<section class="section">
-  <div class="container is-max-desktop has-text-centered">
-    <h2 class="title is-3">Abstract</h2>
-    <div class="content has-text-justified">
-      <p>
-      Behavior cloning-based visuomotor policies enable precise manipulation but often inherit the slow execution tempo of human demonstrations.
-      However, existing acceleration methods rely on statistical or heuristic assumptions that overlook task semantics, leading to failures in diverse manipulation settings.
-      We present <strong>ESPADA (Execution Speedup via Spatially Aware Demonstration Data Downsampling for Imitation Learning)</strong>, a semantic-based framework that accelerates imitation learning without requiring additional data, hardware upgrades, or architectural changes.
-      ESPADA leverages a VLM–LLM pipeline that incorporates both semantic cues and explicit 3D spatial relations to segment demonstrations, allowing aggressive downsampling only in non-critical segments where acceleration is safely achievable.
-      To propagate labels across episodes, we apply Dynamic Time Warping (DTW) using dynamics-only features, enabling robust and efficient transfer from a single annotated seed episode to the full dataset.
-      Experiments in both real-world and simulated environments demonstrate that ESPADA achieves up to <b>2.4× speedup</b> in real-world tasks while maintaining or improving success rates compared to unmodified policies and outperforms state-of-the-art acceleration methods in simulation.
-      </p>
-    </p>
-    </div>
-  </div>
-</section>
+        <!-- Buttons (links visually enabled, URLs disabled for double-blind) -->
+        <div class="publication-links" style="margin-top: 0.5rem;">
 
-<!-- Method -->
-<section class="section">
-  <div class="container is-max-desktop has-text-centered">
-    <h2 class="title is-3">Method Overview</h2>
-    <img src="./static/images/method.png" style="width:100%; border-radius: 10px;"/>
-    <div class="content has-text-justified">
-      <p>
-        ESPADA extracts grounded object tracks using Grounded-SAM2 and Video Depth Anything,
-        computes 3D gripper–object distances, and feeds structured cues into a VLM for scene summaries.
-        An LLM uses these cues to segment each trajectory into precision or casual spans.
-        Only casual spans are aggressively downsampled using replicate-before-downsample with geometric consistency.
-        Dataset-wide labels are propagated using banded Dynamic Time Warping on proprioception–action features.
-      </p>
-    </div>
-  </div>
-</section>
+          <!-- Paper -->
+          <span class="link-block">
+            <a class="external-link button is-normal is-rounded" href="#" aria-disabled="true"
+              style="pointer-events: none; opacity: 0.7;">
+              <span class="icon">
+                <i class="fas fa-file-pdf"></i>
+              </span>
+              <span>Paper</span>
+            </a>
+          </span>
 
-<!-- Simulation & Real-world Results -->
-<section class="section">
-  <div class="container is-max-desktop">
+          <!-- arXiv -->
+          <span class="link-block">
+            <a class="external-link button is-normal is-rounded" href="#" aria-disabled="true"
+              style="pointer-events: none; opacity: 0.7;">
+              <span class="icon">
+                <i class="ai ai-arxiv"></i>
+              </span>
+              <span>arXiv</span>
+            </a>
+          </span>
 
-    <h2 class="title is-3 has-text-centered">Results</h2>
+          <!-- Video -->
+          <span class="link-block">
+            <a class="external-link button is-normal is-rounded" href="#" aria-disabled="true"
+              style="pointer-events: none; opacity: 0.7;">
+              <span class="icon">
+                <i class="fab fa-youtube"></i>
+              </span>
+              <span>Video</span>
+            </a>
+          </span>
 
-    <h3 class="title is-4">Real-world Experiments</h3>
-    <!-- <img src="./static/images/realworld.jpg" style="width:100%; border-radius: 10px;"/> -->
-    <p class="content">
-      ESPADA achieves up to <b>2.4× speedup</b> while maintaining or improving success rates across 4 tasks:
-      <i>Sort, Pen-in-Cup, Kitchenware handling, Conveyor transfer</i>.
-      It preserves precision phases, avoids over-acceleration failures, and consistently outperforms entropy-based methods.
-    </p>
+          <!-- Code -->
+          <span class="link-block">
+            <a class="external-link button is-normal is-rounded" href="#" aria-disabled="true"
+              style="pointer-events: none; opacity: 0.7;">
+              <span class="icon">
+                <i class="fab fa-github"></i>
+              </span>
+              <span>Code</span>
+            </a>
+          </span>
 
-    <!-- Conveyor video -->
-    <div class="columns is-centered" style="margin-top: 1.5rem;">
-      <div class="column is-10 has-text-centered">
-        <h4 class="title is-5">Conveyor &mdash; ACT Original vs ESPADA (2× / 4×)</h4>
-        <video
-          class="espada-video-wide"
-          controls
-          playsinline
-          muted>
-          <source src="static/videos/comparison-act_convey_original_vs_ours_2_4.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-    </div>
+        </div>
 
-    <!-- Kitchenware video -->
-    <div class="columns is-centered" style="margin-top: 1.5rem;">
-      <div class="column is-10 has-text-centered">
-        <h4 class="title is-5">Kitchenware &mdash; ACT Original vs ESPADA (2× / 4×)</h4>
-        <video
-          class="espada-video-wide"
-          controls
-          playsinline
-          muted>
-          <source src="static/videos/comparison_act_kitchen_ori_vs_ours_2_4.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-    </div>
+        <!-- Teaser -->
+        <section class="hero teaser">
+          <div class="container is-max-desktop">
+            <div class="hero-body">
+              <img src="./static/images/fig1.png" width="70%" class="teaser-image" />
+              <h2 class="subtitle has-text-centered">
 
-    <h3 class="title is-4" style="margin-top: 2.5rem;">Simulation (ALOHA + Bigym)</h3>
-    <p class="content">
-      In ALOHA-sim tasks (Insertion, Transfer Cube), ESPADA outperforms DemoSpeedup with higher IoU vs. ground-truth boundaries
-      (e.g., <b>0.5166 vs 0.0224</b> in Insertion ablation).
-      In Bigym, ESPADA achieves comparable performance while providing stable acceleration even with noisy observations.
-    </p>
+              </h2>
+            </div>
+          </div>
+        </section>
 
-  </div>
-</section>
-<!-- Bibtex -->
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title is-3">BibTeX</h2>
-    <pre>
+        <!-- TL;DR -->
+        <section class="section" style="padding-bottom: 0;">
+          <div class="container is-max-desktop">
+            <div class="columns is-centered has-text-centered">
+              <div class="column is-four-fifths">
+                <h2 class="subtitle is-5 has-text-weight-medium" style="color: #4a4a4a; line-height: 1.6;">
+                  ESPADA accelerates slow imitation learning by using a VLM-LLM pipeline with 3D gripper-object
+                  relations to semantically segment demonstrations, only speeding up non-critical phases. This achieves
+                  approximately a 2x execution speedup while maintaining or improving task success, making robot control
+                  more efficient.
+                </h2>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Abstract -->
+        <section class="section">
+          <div class="container is-max-desktop has-text-centered">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Behavior-cloning based visuomotor policies enable precise manipulation but often inherit the slow,
+                cautious tempo of human demonstrations, limiting practical deployment. However, prior studies on
+                acceleration methods mainly rely on statistical or heuristic cues that ignore task semantics and can
+                fail across diverse manipulation settings. We present <strong>ESPADA, a semantic and spatially aware
+                  framework that segments demonstrations using a VLM--LLM pipeline with 3D gripper–object
+                  relations</strong>, enabling aggressive downsampling only in non-critical segments while preserving
+                precision-critical
+                phases, without requiring extra data or architectural modifications, or any form of retraining. To scale
+                from a single annotated episode to the full dataset, ESPADA propagates segment labels via Dynamic Time
+                Warping (DTW) on dynamics-only features. Across both simulation and real-world experiments with ACT and
+                DP baselines, ESPADA achieves approximately a 2x speed-up while maintaining success rates, narrowing the
+                gap between human demonstrations and efficient robot control.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Method -->
+        <section class="section">
+          <div class="container is-max-desktop">
+            <h2 class="title is-3 has-text-centered">Method</h2>
+            <div class="content has-text-justified">
+
+              <p style="margin-bottom: 2rem;">
+                ESPADA extracts grounded object tracks using Grounded-SAM2 and Video Depth Anything,
+                computes 3D gripper–object distances, and feeds structured cues into a VLM for scene summaries.
+                An LLM uses these cues to segment each trajectory into precision or casual spans.
+                Only casual spans are aggressively downsampled using replicate-before-downsample with geometric
+                consistency.
+                Dataset-wide labels are propagated using banded Dynamic Time Warping on proprioception–action features.
+              </p>
+              <div style="text-align: center; margin-bottom: 2rem;">
+                <figure style="margin-bottom: 2rem;">
+                  <img src="./static/images/fig2-module1.png"
+                    style="width:75%; border-radius: 10px; margin-bottom: 0.5rem;" />
+                  <figcaption class="is-italic has-text-grey">
+                    <strong>Module 1:</strong> Context- and Spatial-Aware Segmentation via VLM &rarr; LLM.
+                  </figcaption>
+                </figure>
+                <figure>
+                  <img src="./static/images/fig2-module2.png"
+                    style="width:75%; border-radius: 10px; margin-bottom: 0.5rem;" />
+                  <figcaption class="is-italic has-text-grey">
+                    <strong>Module 2:</strong> Banded DTW Label Transfer and Segment-wise Downsampling.
+                  </figcaption>
+                </figure>
+              </div>
+
+
+              <div class="has-text-centered">
+                <button id="method-toggle" class="button is-dark is-rounded is-outlined" onclick="toggleMethod()">
+                  <span class="icon">
+                    <i class="fas fa-chevron-down"></i>
+                  </span>
+                  <span>Show details</span>
+                </button>
+              </div>
+
+
+
+              <div id="method-details" style="display: none; margin-top: 2rem;">
+                <h3 class="title is-4">Context- and Spatial-Aware Segmentation via VLM &rarr; LLM</h3>
+
+                <h4 class="title is-5">Object tracking with interactive keyframe seeding</h4>
+                <p>
+                  First, we obtain open-vocabulary tracks from demonstration videos using Grounded-SAM2. In addition to
+                  text prompts, users can provide sparse keyframe annotations (boxes or point-groups) via a lightweight
+                  UI. We maintain a label&harr;id mapping across keyframes and perform IoU-based association to
+                  propagate
+                  user labels to SAM2 track IDs. During propagation, we use a keep-alive strategy (bbox carry-over for
+                  short outages) and periodic re-detection with Grounding DINO, reconnecting lost tracks via a score
+                  that
+                  mixes IoU and color-histogram similarity. This reduces fragmentations and preserves object identity
+                  across occlusions.
+                </p>
+                <p>
+                  To bootstrap object grounding, we first sample ~10 representative frames from episode 0 and feed them
+                  into InternVL 3.5 to obtain a compact natural-language description of the overall task. For the same
+                  frames, we apply Grounding DINO v2 to detect and segment task-relevant entities such as
+                  <code>left_gripper</code>, <code>right_gripper</code>, and target objects (e.g.,
+                  <code>yellow_cup</code>). If bounding box predictions fail for some frames, we allow lightweight
+                  manual
+                  correction (bounding box only) through the UI. The corrected boxes serve as anchors for SAM2, which
+                  then
+                  propagates object masks and bounding boxes consistently across the entire episode. This hybrid
+                  strategy
+                  (automatic detection + sparse manual fallback + SAM2 propagation) ensures that every frame obtains
+                  reliable per-object segmentation, even under occlusion or detector failure.
+                </p>
+
+                <h4 class="title is-5">Depth estimation and 3D back-projection</h4>
+                <p>
+                  We estimate per-frame depths with VDA/DA2 (metric or relative; optionally scaled by a factor \(
+                  z_{\mathrm{scale}} \)). As we obtained the pixel coordinates \( (u, v) \) of each object of interest
+                  in
+                  the previous step, given the corresponding depth \( Z \), we can recover its 3D position in the camera
+                  coordinate frame via standard back-projection:
+                  \[
+                  \mathbf{p} = Z K^{-1}[u, v, 1]^{\top}
+                  \]
+                  This yields a <code>center_3d</code> for each tracked mask. We then compute frame-wise gripper–object
+                  distances,
+                  \[
+                  r_t(g,o)=\|\mathbf{p}^{(g)}_{t}-\mathbf{p}^{(o)}_{t}\|_2
+                  \]
+                  for \( g\in\{\text{gripper\_left,gripper\_right}\} \) and task-relevant objects \( o \). For
+                  multi-view
+                  sequences, we build per-camera <code>relations_3d</code> from the set of \( r_t(g,o) \) values, and
+                  prefer the head camera if present; otherwise we select the camera with the most valid relations at a
+                  frame. We rely on <em>temporal trends</em> in \( r_t \) rather than absolute scale, avoiding the need
+                  for extrinsics.
+                </p>
+
+                <h4 class="title is-5">LLM-Based Segmentation Conditioned on VLM Summaries</h4>
+                <p>
+                  From the sampled frames (typically 4–8) and their structured 3D cues, we query a VLM (InternVL) for a
+                  strict-JSON, chronologically ordered episode summary. We then attach this VLM-produced summary as a
+                  task
+                  descriptor to the LLM prompt.
+                  Using this VLM-produced descriptor, we perform LLM-based segmentation as follows.
+                  The LLM receives: (i) a JSONL stream with frame-wise <code>center_3d</code> and
+                  <code>relations_3d</code> for the <i>full</i> episode, and (ii) the <i>VLM summary descriptor</i>. It
+                  outputs non-overlapping, inclusive index ranges labeled <code>precision</code> or <code>casual</code>.
+                  We encode <i>policy hints</i> to favor robust, human-like chunks:
+                </p>
+                <ul>
+                  <li><b>Intent criteria.</b> Sustained near-contact plateaus and low-variance micro-adjustments
+                    \(\Rightarrow\) precision; long approach/retreat or persistent far separation \(\Rightarrow\)
+                    casual.
+                  </li>
+                  <li><b>Stability.</b> Minimum segment length \( L_{\min}=8 \); merge same-label segments across
+                    gaps shorter than \( G_{\min}=5 \); require \( \ge 3 \) consecutive frames to switch labels
+                    (hysteresis); ignore micro-oscillations shorter than \( L_{\mathrm{micro}}=6 \).</li>
+                  <li><b>Parsimony.</b> Prefer 3–4 segments unless strong evidence suggests otherwise.</li>
+                </ul>
+                <p>
+                  Because the model may leave small gaps when confidence is low, we run a deterministic <em>coverage
+                    completion</em> pass: fill gaps by extending the nearest high-confidence neighbor that best matches
+                  the
+                  local \( r_t \) trend, then re-apply the stability rules. The final set provides <em>full
+                    frame coverage</em> with per-segment confidence.
+                </p>
+                <p>
+                  Finally, to respect LLM context limits for long demonstrations, we apply token-budgeted sampling and
+                  JSON slimming. Demonstrations often have thousands of frames, easily exceeding LLM context limits. We
+                  therefore compute the maximum feasible sample count \( K \) by binary search over the measured
+                  per-frame JSON length and select \( K \) <em>evenly spaced</em> indices, ensuring trajectory-wide
+                  coverage under a fixed character budget. We further compact prompts by float rounding and
+                  whitespace-free JSON serialization, reducing token overhead by ~30–40% without changing semantics.
+                </p>
+
+
+
+                <h3 class="title is-4" style="margin-top: 2rem;">Banded DTW Label Transfer from Episode-0</h3>
+                <p>
+                  For datasets where only episode 0 is labeled, we propagate its segment labels (<code>precision</code>
+                  /
+                  <code>casual</code>) to the remaining episodes via <i>banded</i> Dynamic Time Warping (DTW).
+                </p>
+                <h4 class="title is-5">Proprioceptive DTW Alignment</h4>
+                <p>
+                  From each episode we build a per-frame feature vector using only proprioception and actions.
+                  Concretely,
+                  we concatenate z-scored features to form \( \phi_t \in \mathbb{R}^{D} \):
+                  \[
+                  \phi_t = [ a_t, \Delta a_t, v_t, \Delta v_t, \|a_t\|, \|v_t\|, \|\Delta a_t\|, \|\Delta q_t\|,
+                  \|\Delta
+                  v_t\|, \angle(a_t, a_t+\Delta a_t), \angle(v_t, v_t+\Delta v_t) ]
+                  \]
+                  where \( a_t \) are actions, \( q_t \) are joint positions, \( v_t \)
+                  are joint velocities if available (otherwise we use \( \Delta q_t \) as a proxy), and
+                  \( \angle(\cdot,\cdot) \) is the angle between successive vectors.
+                </p>
+                <p>
+                  Given episode 0 features \( X_0 \) and target features \( X_k \) for episode
+                  \( k \), we run DTW with a Sakoe–Chiba band of half-width \( b \). This yields an alignment path which
+                  we convert into a monotone index map.
+                </p>
+
+                <h4 class="title is-5">Segment-wise Label Transfer and Refinement</h4>
+                <p>
+                  For each episode-0 labeled segment, we obtain the target span and snap both ends within a local window
+                  of \( \pm W \) frames (default \( W=12 \)) by minimizing the \( \ell_2 \) distance between short
+                  mean-pooled feature summaries. Mapped segments are sorted and trimmed to remove overlaps while
+                  preserving order. The banded DTW runtime is near-linear in sequence length, allowing fast transfers on
+                  CPU.
+                </p>
+
+                <h3 class="title is-4" style="margin-top: 2rem;">Segment-wise Downsampling and Dataset Compilation</h3>
+                <p>
+                  Given the final segmentation, we construct an acceleration-aware dataset by applying
+                  replicate-before-downsample with a larger downsampling factor for casual spans and a smaller
+                  downsampling factor for precision spans.
+                </p>
+
+                <h4 class="title is-5">Replicate-before-downsample</h4>
+                <p>
+                  To maintain full state coverage under temporal compression, we adopt a replicate-before-downsample
+                  strategy. For a segment \( [s,e] \) and downsampling factor \( N \), we create \( N \) replicas with
+                  offsets \( m \in \{0,\dots,N-1\} \) and retain frames matching the offset. Taking the union across
+                  \( m \) recovers the original support, thereby preserving full state diversity in the downsampled
+                  dataset.
+                </p>
+
+                <h4 class="title is-5">Geometric Consistency for Chunked Policies</h4>
+                <p>
+                  Temporal acceleration alters the per-chunk spatial displacement, undermining the horizon \( K \) that
+                  the policy has been optimized to perform best at. To maintain geometric fidelity under accelerated
+                  demonstrations, we adopt the geometry-consistent downsampling scheme and rescale the effective chunk
+                  horizon \( K' \) so that its spatial displacement remains consistent with the original:
+                  \[
+                  \sum_{k=0}^{K'-1}\|\Delta\mathbf{x}_{t+k}\| \approx \sum_{k=0}^{K-1}\|\Delta\mathbf{x}_{t+k}\|
+                  \]
+                  where \( \mathbf{x}_t \) denotes the end-effector pose. In practice, \( K' \approx \frac{1}{2} K \)
+                  performs
+                  well.
+                </p>
+
+                <h4 class="title is-5">Gripper Event Precision Forcing</h4>
+                <p>
+                  We apply gripper event precision forcing method to safeguard contact-rich phases from being
+                  over-accelerated. For each trajectory, we detect gripper movements by checking the change in the
+                  normalized gripper command \( g_t \) and mark a frame as a candidate event if
+                  \( |g_{t+4} - g_t| \ge 0.03 \). All marked frames are then clustered along the
+                  temporal axis using DBSCAN. For each cluster, we take the minimum and maximum frame indices, pad them
+                  by
+                  two frames on both sides, and override the corresponding window to be precision on top of the base LLM
+                  segmentation results.
+                </p>
+              </div>
+
+              <script>
+                function toggleMethod() {
+                  var details = document.getElementById("method-details");
+                  var btn = document.getElementById("method-toggle");
+                  var icon = btn.querySelector("i");
+                  var text = btn.querySelector("span:last-child");
+
+                  if (details.style.display === "none") {
+                    details.style.display = "block";
+                    text.textContent = "Hide details";
+                    icon.classList.remove("fa-chevron-down");
+                    icon.classList.add("fa-chevron-up");
+                  } else {
+                    details.style.display = "none";
+                    text.textContent = "Show details";
+                    icon.classList.remove("fa-chevron-up");
+                    icon.classList.add("fa-chevron-down");
+                  }
+                }
+              </script>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- Simulation & Real-world Results -->
+        <section class="section">
+          <div class="container is-max-desktop">
+
+            <h2 class="title is-3 has-text-centered">Results</h2>
+
+            <div class="content has-text-justified" style="margin-bottom: 2rem;">
+              <p style="margin-bottom: 1.5rem;">Our experimental evaluation is guided by the following research
+                questions:</p>
+
+              <!-- RQ1 -->
+              <div class="rq-box">
+                <div class="media">
+                  <div class="media-left">
+                    <span class="icon">
+                      <i class="fas fa-chart-line"></i>
+                    </span>
+                  </div>
+                  <div class="media-content">
+                    <h4 class="title is-5">RQ1. Success Rate</h4>
+                    <p>
+                      Does ESPADA achieve a higher success rate across diverse manipulation tasks, even under more
+                      aggressive acceleration settings, compared to baselines?
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RQ2 -->
+              <div class="rq-box">
+                <div class="media">
+                  <div class="media-left">
+                    <span class="icon">
+                      <i class="fas fa-layer-group"></i>
+                    </span>
+                  </div>
+                  <div class="media-content">
+                    <h4 class="title is-5">RQ2. Segmentation Accuracy</h4>
+                    <p>
+                      How accurately does ESPADA distinguish precision-critical from casual segments compared to
+                      entropy-based segmentation methods?
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RQ3 -->
+              <div class="rq-box">
+                <div class="media">
+                  <div class="media-left">
+                    <span class="icon">
+                      <i class="fas fa-project-diagram"></i>
+                    </span>
+                  </div>
+                  <div class="media-content">
+                    <h4 class="title is-5">RQ3. Ablation Study</h4>
+                    <p>
+                      What are the respective roles of the 3D gripper–object distance \( r_t \) and VLM-generated scene
+                      descriptions in improving segmentation quality?
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <h3 class="title is-4">Real-world Experiments</h3>
+            <!-- <img src="./static/images/realworld.jpg" style="width:100%; border-radius: 10px;"/> -->
+            <p class="content">
+              ESPADA achieves up to <b>2.4× speedup</b> while maintaining or improving success rates across 4 tasks:
+              <i>Sort, Pen-in-Cup, Kitchenware handling, Conveyor transfer</i>.
+              It preserves precision phases, avoids over-acceleration failures, and consistently outperforms
+              entropy-based methods.
+            </p>
+
+            <!-- Conveyor video -->
+            <div class="columns is-centered" style="margin-top: 1.5rem;">
+              <div class="column is-10 has-text-centered">
+                <h4 class="title is-5">Conveyor &mdash; ACT Original vs ESPADA (2× / 4×)</h4>
+                <video class="espada-video-wide" controls playsinline muted>
+                  <source src="static/videos/comparison-act_convey_original_vs_ours_2_4.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+
+            <!-- Kitchenware video -->
+            <div class="columns is-centered" style="margin-top: 1.5rem;">
+              <div class="column is-10 has-text-centered">
+                <h4 class="title is-5">Kitchenware &mdash; ACT Original vs ESPADA (2× / 4×)</h4>
+                <video class="espada-video-wide" controls playsinline muted>
+                  <source src="static/videos/comparison_act_kitchen_ori_vs_ours_2_4.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+
+            <h3 class="title is-4" style="margin-top: 2.5rem;">Simulation (ALOHA + Bigym)</h3>
+            <p class="content">
+              In ALOHA-sim tasks (Insertion, Transfer Cube), ESPADA outperforms DemoSpeedup with higher IoU vs.
+              ground-truth boundaries
+              (e.g., <b>0.5166 vs 0.0224</b> in Insertion ablation).
+              In Bigym, ESPADA achieves comparable performance while providing stable acceleration even with noisy
+              observations.
+            </p>
+
+          </div>
+        </section>
+        <!-- Bibtex -->
+        <section class="section" id="BibTeX">
+          <div class="container is-max-desktop content">
+            <h2 class="title is-3">BibTeX</h2>
+            <pre>
 @article{espada2025,
   title={ESPADA: Execution Speedup via Spatially Aware Demonstration Downsampling},
   author={Anonymous},
@@ -198,15 +491,16 @@
   year={2025}
 }
     </pre>
-  </div>
-</section>
+          </div>
+        </section>
 
-<!-- Footer -->
-<footer class="footer">
-  <div class="container has-text-centered">
-    <p>Double-blind version — all identifying information removed.</p>
-  </div>
-</footer>
+        <!-- Footer -->
+        <footer class="footer">
+          <div class="container has-text-centered">
+            <p>Double-blind version — all identifying information removed.</p>
+          </div>
+        </footer>
 
 </body>
+
 </html>

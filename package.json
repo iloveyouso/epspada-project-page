@@ -1,0 +1,17 @@
+{
+  "name": "espada",
+  "version": "1.0.0",
+  "description": "This is the repository that contains source code for the [paper-website](https://paper-website.github.io/). This repository related website is a hands-on [Tutorial](https://github.com/TUM-AVS/paper-website-project) regarding building websites for academic papers.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^7.2.4"
+  }
+}
